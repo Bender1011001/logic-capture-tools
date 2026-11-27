@@ -1,0 +1,48 @@
+{
+  "reader": "Stock DSView 1.3.2 for Linux, Ubuntu 22.04",
+  "waveform_hash_encoding": "one byte per sample, physical input 0 in bit 0 and input 1 in bit 1",
+  "files": {
+    "generated.dsl": {
+      "names": [
+        "Clock",
+        "Data"
+      ],
+      "native_sample_count": 4096,
+      "rate_hz": 1000000,
+      "native_trigger_position": 1234,
+      "native_trigger_time": 1700000000123,
+      "native_rows": 290,
+      "all_packed_sample_words_sha256": "736b43dedb23ac9cae29ee159b519ffcd3953040fde7bfb198c151ad3e301655",
+      "transition_ticks_and_words_sha256": "b5eab5d7549f294127863870f5a6c6f89b2c7733c4b2ed077f5492530ce1f022",
+      "application_sha256": "11244903d90810453493ddf853c40a9b7b02b163fbd1c067afda99b3a2f9919b"
+    },
+    "stock-save.dsl": {
+      "names": [
+        "Clock input",
+        "Data"
+      ],
+      "native_sample_count": 4096,
+      "rate_hz": 1000000,
+      "native_trigger_position": 0,
+      "native_trigger_time": 1795818316324,
+      "native_rows": 290,
+      "all_packed_sample_words_sha256": "736b43dedb23ac9cae29ee159b519ffcd3953040fde7bfb198c151ad3e301655",
+      "transition_ticks_and_words_sha256": "b5eab5d7549f294127863870f5a6c6f89b2c7733c4b2ed077f5492530ce1f022",
+      "application_sha256": "11244903d90810453493ddf853c40a9b7b02b163fbd1c067afda99b3a2f9919b"
+    },
+    "fixed-save.dsl": {
+      "names": [
+        "Clock input",
+        "Data"
+      ],
+      "native_sample_count": 4096,
+      "rate_hz": 1000000,
+      "native_trigger_position": 1234,
+      "native_trigger_time": 1700000000123,
+      "native_rows": 290,
+      "all_packed_sample_words_sha256": "736b43dedb23ac9cae29ee159b519ffcd3953040fde7bfb198c151ad3e301655",
+      "transition_ticks_and_words_sha256": "b5eab5d7549f294127863870f5a6c6f89b2c7733c4b2ed077f5492530ce1f022",
+      "application_sha256": "11244903d90810453493ddf853c40a9b7b02b163fbd1c067afda99b3a2f9919b"
+    }
+  }
+}

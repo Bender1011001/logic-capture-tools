@@ -1,0 +1,23 @@
+{
+  "text_member": "header",
+  "section": "header",
+  "probe_prefix": "probe",
+  "json_member": "session",
+  "array": "channel",
+  "name_property": "name",
+  "candidate_index_properties": [
+    "index",
+    "view_index"
+  ],
+  "native_time_fields": {
+    "native_trigger_time": [
+      "header",
+      "trigger time"
+    ],
+    "native_trigger_position": [
+      "header",
+      "trigger pos"
+    ]
+  },
+  "numbered_payload_prefix": "L-"
+}
