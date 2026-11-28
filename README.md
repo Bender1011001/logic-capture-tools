@@ -1,6 +1,12 @@
 # Logic capture tools
 
-Compare two saved logic-analyzer recordings by physical input. The command reports which channels were renamed, which samples changed, and which edges moved in time. It reads DSView `.dsl` and Saleae Logic 2 `.sal` files directly. A separate editor can recover the recorded timing of a DSView save if you still have its original.
+Compare saved recordings by physical input, rename a Saleae channel or recover the recorded timing of a DSView save.
+
+| Recording | Tools |
+| --- | --- |
+| Saleae Logic 2 `.sal` | [Compare digital signals and timing](#compare-your-own-recordings) or [rename the first recorded digital input](#rename-a-logic-2-input) |
+| Saleae Logic 1 `.logicdata` | [Preview and rename the first digital input](#rename-a-legacy-logic-input) |
+| DSView `.dsl` | [Compare digital signals and timing](#compare-your-own-recordings) or [rename an input and repair a native save](#repair-a-dsview-save) |
 
 ## Try it on a hardware capture
 
@@ -29,6 +35,31 @@ Use two files from the same format. The default report counts every change and s
 
 The reader handles digital DSView v2/v3 recordings with numbered waveform blocks and Logic 2 archives with legacy-device digital channels. For a mixed Saleae capture, add `--digital-only` to select its digital inputs. Sample index zero is the first stored sample in each input. Unmatched pins and intervals are reported separately. Trigger-relative and absolute times depend on the timing information stored in the recording. Decoder settings, analog samples and display settings fall outside the comparator's verdict.
 
+## Rename a Logic 2 input
+
+The Logic 2 editor reads the name of the lowest-numbered recorded digital input and writes a renamed copy. The recipe was verified in Logic 2.4.50. With Python 3.11 or later, run this example from `labels/` in the full release bundle or from the folder containing the standalone download. [Logic 2 editor ZIP](https://github.com/Bender1011001/logic-capture-tools/releases/latest/download/recording-label-tool.zip)
+
+```console
+python -m zipfile -e recording-label-tool.zip logic2-label
+cd logic2-label
+python archive_example/recording_edit.py inspect recipes/first-recorded-digital.json demo/small_spi.sal
+python archive_example/recording_edit.py rename recipes/first-recorded-digital.json demo/small_spi.sal --new "SPI clock" --output edited
+```
+
+The included SPI demo starts at D3. Inspection returns `Channel 3` and the rename writes `edited/small_spi.sal`. For a folder, pass its path in place of the demo and add `--pattern "*.sal"`. When analog and digital rows share the same physical connector, their linked labels change together. The kit includes the recipe, a training guide and source notices for the recordings.
+
+## Rename a legacy Logic input
+
+Use Python 3.10 or later with a compatible `.logicdata` recording. Start in `labels/` in the full release bundle or in the folder containing the standalone download. Substitute your recording's path for `input.logicdata`. The preview reports the current first and second names. [Logic 1 editor ZIP](https://github.com/Bender1011001/logic-capture-tools/releases/latest/download/legacy-logic-label.zip)
+
+```console
+python -m zipfile -e legacy-logic-label.zip logic1-label
+python logic1-label/portable.py preview input.logicdata "Bus clock"
+python logic1-label/portable.py edit input.logicdata "Bus clock" edited.logicdata
+```
+
+The editor requires at least two recognizable label records and accepts printable ASCII names of 1–255 bytes. It creates a new file and reports both file hashes. For an independent check of the selected channel, add `--native-header original.csv` using a sample-number CSV exported from the original in Logic 1.2.40. The command requires all predicted names to match the exported header.
+
 ## Repair a DSView save
 
 DSView 1.3.2 can reset the trigger position and rewrite the recorded time when you rename a channel and save the entire capture. This example starts with a generated 1 MHz trace and the actual file written by stock DSView's Save dialog. Both are under 2 KB. [Bug report](https://github.com/DreamSourceLab/DSView/issues/924) · [Upstream fix](https://github.com/DreamSourceLab/DSView/pull/925) · [Before and after](examples/dsview/README.md)
@@ -55,4 +86,6 @@ python build.py
 python -m unittest discover -s tests -v
 ```
 
-The suite exercises block boundaries, exact sample times, missing inputs, corrupt files, both native DSView saves and the Saleae export comparison. Install 7-Zip to include the repair write test. The standalone tools use the [MIT license](LICENSE). The Saleae example carries its [original MIT notice](examples/saleae/LICENSE.txt).
+The suite exercises block boundaries, exact sample times, missing inputs, corrupt files, both native DSView saves, the Saleae export comparison and both packaged label commands. Install 7-Zip to include the DSView write tests.
+
+The tools use the repository's MIT license. The gyroscope comparison example carries Saleae's original MIT notice. Inside the Logic 2 editor ZIP, `SOURCES.md` identifies the Apache-2.0 SPI demo and the two MIT-licensed sources used for training, with their notices in `licenses/`. [Tool license](LICENSE) · [Gyroscope notice](examples/saleae/LICENSE.txt)

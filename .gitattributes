@@ -5,4 +5,5 @@
 *.sal binary
 *.dsl binary
 *.pyz binary
+*.zip binary
 *.csv -text
