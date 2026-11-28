@@ -1,10 +1,10 @@
 # Logic capture tools
 
-Compare saved recordings by physical input, rename a Saleae channel or recover the recorded timing of a DSView save.
+Compare saved recordings by physical input, learn how to read an SPI bus, rename a Saleae channel or recover the recorded timing of a DSView save.
 
 | Recording | Tools |
 | --- | --- |
-| Saleae Logic 2 `.sal` | [Compare digital signals and timing](#compare-your-own-recordings) or [rename the first recorded digital input](#rename-a-logic-2-input) |
+| Saleae Logic 2 `.sal` | [Compare digital signals and timing](#compare-your-own-recordings), [rename the first recorded digital input](#rename-a-logic-2-input) or [learn how to read an SPI recording](#learn-how-to-read-an-spi-recording) |
 | Saleae Logic 1 `.logicdata` | [Preview and rename the first digital input](#rename-a-legacy-logic-input) |
 | DSView `.dsl` | [Compare digital signals and timing](#compare-your-own-recordings) or [rename an input and repair a native save](#repair-a-dsview-save) |
 
@@ -34,6 +34,14 @@ Use two files from the same format. The default report counts every change and s
 | 2 | The comparison could not be completed |
 
 The reader handles digital DSView v2/v3 recordings with numbered waveform blocks and Logic 2 archives with legacy-device digital channels. For a mixed Saleae capture, add `--digital-only` to select its digital inputs. Sample index zero is the first stored sample in each input. Unmatched pins and intervals are reported separately. Trigger-relative and absolute times depend on the timing information stored in the recording. Decoder settings, analog samples and display settings fall outside the comparator's verdict.
+
+## Learn how to read an SPI recording
+
+If you know a few values sent on a digital bus that uses SPI, the `--spi fit` command can learn which pins carry clock and data, which clock edge to sample, how many bits form a word, and how to read those bits. Save the learned rules and use `--spi predict` on other recordings with the same wiring. Where the rules disagree, `--spi probe` suggests a word worth checking.
+
+The worked example learns from eight transfers and one additional return value in a camera-remote recording. It then decodes all 400 transfers in two separate recordings in both directions. The release includes the standalone command and the trained models. [Commands, original recordings and native-export check](examples/spi/README.md)
+
+For recordings with a chip-select wire, `--spi fit-framing` can also learn when each message begins and ends. On one longer capture from the same camera-remote project, the framed decoder matched 1,361 select assertions, 1,361 deassertions and 2,334 four-bit words in each direction against the Saleae Logic export. Every return word was zero, so the return bit order remains unresolved. [Framing example, trained models and row-by-row check](examples/spi/framing/README.md)
 
 ## Rename a Logic 2 input
 
@@ -86,6 +94,6 @@ python build.py
 python -m unittest discover -s tests -v
 ```
 
-The suite exercises block boundaries, exact sample times, missing inputs, corrupt files, both native DSView saves, the Saleae export comparison and both packaged label commands. Install 7-Zip to include the DSView write tests.
+The suite exercises block boundaries, exact sample times, missing inputs, corrupt files, both native DSView saves, the Saleae export comparison, SPI word and message framing, and both packaged label commands. Install 7-Zip to include the DSView write tests.
 
 The tools use the repository's MIT license. The gyroscope comparison example carries Saleae's original MIT notice. Inside the Logic 2 editor ZIP, `SOURCES.md` identifies the Apache-2.0 SPI demo and the two MIT-licensed sources used for training, with their notices in `licenses/`. [Tool license](LICENSE) · [Gyroscope notice](examples/saleae/LICENSE.txt)

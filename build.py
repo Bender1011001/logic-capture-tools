@@ -8,7 +8,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parent
 MODULES = (
     "instrument_transfer/recording_compare.py", "instrument_transfer/ds_fields.py",
-    "instrument_transfer/saleae_capture.py", "archive_example/archive_edit.py",
+    "instrument_transfer/saleae_capture.py", "instrument_transfer/spi_inference.py", "instrument_transfer/spi_framing.py",
+    "instrument_transfer/packed_witness.py", "archive_example/archive_edit.py",
     "archive_example/fast_archive.py", "archive_example/json_field.py",
     "archive_example/relational.py", "by_example/field_edit.py",
 )

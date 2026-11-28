@@ -1,0 +1,19 @@
+{
+  "schema": "spi-framed-model/1",
+  "training_words": 8,
+  "candidates": [
+    {
+      "word": {
+        "clock_pin": 3,
+        "data_pin": 4,
+        "clock_edge": "rising",
+        "word_bits": 4,
+        "bit_order": "msb",
+        "inverted": false
+      },
+      "select_pin": 2,
+      "active_level": 0,
+      "clock_idle": 0
+    }
+  ]
+}

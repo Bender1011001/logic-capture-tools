@@ -408,6 +408,13 @@ def compare(before, after, limit):
             "time_grids": timing, "channels": channels}
 
 
+def read_capture(path, archive, digital_only=False):
+    names = archive.namelist()
+    if "meta.json" in names and "header" not in names:
+        return SaleaeCapture.read(path, archive, digital_only)
+    return Capture.read(path, archive)
+
+
 def compare_files(before, after, limit=8, *, digital_only=False):
     if limit is not None and limit < 0:
         raise ValueError("Detail limit must be nonnegative")
@@ -421,10 +428,7 @@ def compare_files(before, after, limit=8, *, digital_only=False):
                 if Path(path).suffix.lower() == ".logicdata":
                     raise ValueError("This is a legacy Logic 1 recording. The Saleae reader supports Logic 2 .sal files.")
                 archive = stack.enter_context(ZipFile(raw))
-                if "meta.json" in archive.namelist() and "header" not in archive.namelist():
-                    captures.append(SaleaeCapture.read(path, archive, digital_only))
-                else:
-                    captures.append(Capture.read(path, archive))
+                captures.append(read_capture(path, archive, digital_only))
             except (OSError, KeyError, ValueError, TypeError, AttributeError, BadZipFile, RuntimeError) as exc:
                 raise ValueError(f"{path}: {exc}") from exc
         result = compare(*captures, limit)
@@ -496,7 +500,11 @@ def display(report):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv[:1] == ["--spi"]:
+        from spi_inference import main as spi_main
+        return spi_main(argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__, epilog="Use --spi --help to learn or predict SPI words.")
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     parser.add_argument("--json", action="store_true", help="emit a machine-readable report")

@@ -1,0 +1,14 @@
+{
+  "schema": "spi-word-model/1",
+  "training_words": 9,
+  "candidates": [
+    {
+      "clock_pin": 1,
+      "data_pin": 3,
+      "clock_edge": "rising",
+      "word_bits": 4,
+      "bit_order": "msb",
+      "inverted": false
+    }
+  ]
+}
