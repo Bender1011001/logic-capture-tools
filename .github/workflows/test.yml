@@ -1,0 +1,28 @@
+name: Recording comparisons
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Enable DSView write checks
+        run: command -v 7z || command -v 7zz || (sudo apt-get update && sudo apt-get install -y 7zip)
+      - name: Check distributed examples
+        run: |
+          python -m unittest discover -s tests -v
+          python examples/saleae/draw_window.py --check
+      - name: Check the command rebuilt from source
+        run: |
+          python build.py --output "$RUNNER_TEMP/recording-compare.pyz"
+          status=0
+          python "$RUNNER_TEMP/recording-compare.pyz" examples/saleae/gyro-native.sal examples/saleae/gyro-edge.sal > report.txt || status=$?
+          test "$status" = 1
+          grep -F "6 changed channel values at 5 distinct sample instants" report.txt

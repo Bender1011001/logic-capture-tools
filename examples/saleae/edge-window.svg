@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 370" role="img" aria-labelledby="title detail">
+<title id="title">Two edits overlap for one sample</title>
+<desc id="detail">Digital levels from the original and edited Logic 2 exports. Changed channel counts by 20 ns sample: [0, 0, 1, 1, 2, 1, 1, 0, 0, 0].</desc>
+<style>text{font:15px system-ui,sans-serif;fill:#243d50}.em{font-weight:650}.axis{font:14px monospace}.title{font:bold 21px system-ui,sans-serif}</style>
+<rect width="880" height="370" rx="12" fill="#f5f8fa"/>
+<text x="25" y="35" class="title">Gyroscope capture</text>
+<text x="850" y="34" text-anchor="end">50 MHz  ·  20 ns per sample</text>
+<path d="M184 57V298" stroke="#cdd7de"/>
+<text x="184" y="322" text-anchor="middle" class="axis">-40</text>
+<text x="217" y="284" text-anchor="middle" class="em">0</text>
+<path d="M250 57V298" stroke="#cdd7de"/>
+<text x="250" y="322" text-anchor="middle" class="axis">-20</text>
+<text x="283" y="284" text-anchor="middle" class="em">0</text>
+<rect x="316" y="57" width="66" height="241" fill="#fcead3"/>
+<path d="M316 57V298" stroke="#cdd7de"/>
+<text x="316" y="322" text-anchor="middle" class="axis">0</text>
+<text x="349" y="284" text-anchor="middle" class="em">1</text>
+<rect x="382" y="57" width="66" height="241" fill="#fcead3"/>
+<path d="M382 57V298" stroke="#cdd7de"/>
+<text x="382" y="322" text-anchor="middle" class="axis">20</text>
+<text x="415" y="284" text-anchor="middle" class="em">1</text>
+<rect x="448" y="57" width="66" height="241" fill="#ffcf8e"/>
+<path d="M448 57V298" stroke="#cdd7de"/>
+<text x="448" y="322" text-anchor="middle" class="axis">40</text>
+<text x="481" y="284" text-anchor="middle" class="em">2</text>
+<rect x="514" y="57" width="66" height="241" fill="#fcead3"/>
+<path d="M514 57V298" stroke="#cdd7de"/>
+<text x="514" y="322" text-anchor="middle" class="axis">60</text>
+<text x="547" y="284" text-anchor="middle" class="em">1</text>
+<rect x="580" y="57" width="66" height="241" fill="#fcead3"/>
+<path d="M580 57V298" stroke="#cdd7de"/>
+<text x="580" y="322" text-anchor="middle" class="axis">80</text>
+<text x="613" y="284" text-anchor="middle" class="em">1</text>
+<path d="M646 57V298" stroke="#cdd7de"/>
+<text x="646" y="322" text-anchor="middle" class="axis">100</text>
+<text x="679" y="284" text-anchor="middle" class="em">0</text>
+<path d="M712 57V298" stroke="#cdd7de"/>
+<text x="712" y="322" text-anchor="middle" class="axis">120</text>
+<text x="745" y="284" text-anchor="middle" class="em">0</text>
+<path d="M778 57V298" stroke="#cdd7de"/>
+<text x="778" y="322" text-anchor="middle" class="axis">140</text>
+<text x="811" y="284" text-anchor="middle" class="em">0</text>
+<path d="M844 57V298" stroke="#cdd7de"/>
+<text x="25" y="85" class="em">D0</text>
+<text x="65" y="85">Original</text>
+<path d="M184 67V67h66V67h66V92h66V92h66V92h66V92h66V92h66V92h66V92h66V92h66" stroke="#465e79" stroke-width="3.5" fill="none"/>
+<text x="25" y="130" class="em">D0</text>
+<text x="65" y="130">Edited</text>
+<path d="M184 112V112h66V112h66V112h66V112h66V112h66V137h66V137h66V137h66V137h66V137h66" stroke="#00796f" stroke-width="3.5" fill="none"/>
+<text x="25" y="189" class="em">D2</text>
+<text x="65" y="189">Original</text>
+<path d="M184 196V196h66V196h66V196h66V196h66V196h66V196h66V196h66V196h66V196h66V196h66" stroke="#465e79" stroke-width="3.5" fill="none"/>
+<text x="25" y="234" class="em">D2</text>
+<text x="65" y="234">Edited</text>
+<path d="M184 241V241h66V241h66V241h66V241h66V216h66V216h66V216h66V241h66V241h66V241h66" stroke="#00796f" stroke-width="3.5" fill="none"/>
+<text x="25" y="284" class="em">Changed values</text>
+<text x="25" y="322">Time (ns)</text>
+<text x="184" y="351">Time zero is sample 16,750,419. Shading marks intervals with a changed value.</text>
+</svg>
